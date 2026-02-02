@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby... A Question for You! 😗👉🏻👈🏻</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; margin: 0;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Hind Siliguri', sans-serif; overflow: hidden; text-align: center;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px); padding: 40px;
+            border-radius: 30px; border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px; width: 85%; z-index: 100;
+        }
+        h1 { color: #d81b60; font-size: 24px; }
+        .btn-container { margin-top: 30px; display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: nowrap; }
+        button {
+            padding: 12px 20px; font-size: 18px; font-weight: bold;
+            border: none; border-radius: 25px; cursor: pointer; transition: 0.2s;
+            min-width: 100px;
+        }
+        #startBtn { background: #d81b60; color: white; padding: 15px 40px; }
+        #yesBtn { background: #4caf50; color: white; transition: 0.1s; }
+        #noBtn { background: #f44336; color: white; position: relative; }
+        .hidden { display: none; }
+        .profile-img {
+            width: 180px; height: 180px; border-radius: 50%;
+            object-fit: cover; border: 6px solid white; margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .emoji-rain { position: fixed; top: -50px; font-size: 24px; animation: fall 3s linear forwards; z-index: 50; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="s.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="startPage" class="glass-card">
+        <h1>বেবি...তোমার জন্য একটা প্রশ্ন আছে...😗👉🏻👈🏻</h1>
+        <button id="startBtn">বলো! ✨</button>
+    </div>
+
+    <div id="page1" class="glass-card hidden">
+        <h1>আমার পাওনা কি আমি এই মাসেই পাব? 😗🥻</h1>
+        <div class="btn-container">
+            <button id="yesBtn">হ্যাঁ! ✅</button>
+            <button id="noBtn">না ❌</button>
+        </div>
+    </div>
+
+    <div id="page2" class="glass-card hidden">
+        <img src="me.jpg" alt="hehe" class="profile-img">
+        <h1 style="font-family: 'Pacifico', cursive;">thank you জানু!!💋</h1>
+        <p>আমি জানতাম তুমি হ্যাঁ বলবা...😘✨</p>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const phrases = ["না ❌", "আমি কিন্তু কাঁদবো🥺", "খবর আছে তোমার 🔪", "uwaaaaaa😭", "কথা বলব না 😒", "ডিভোর্স💔‼", "এত কিপ্টামি কেন? 🙄"];
+        let pIdx = 0;
+        let yesSize = 18;
+
+        document.getElementById('startBtn').addEventListener('click', () => {
+            music.play().catch(e => console.log("Audio play failed"));
+            document.getElementById('startPage').classList.add('hidden');
+            document.getElementById('page1').classList.remove('hidden');
+        });
+
+        function moveNo() {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+            noBtn.innerText = phrases[pIdx];
+            pIdx = (pIdx + 1) % phrases.length;
+
+            yesSize += 10;
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = (yesSize / 1.5) + "px " + (yesSize * 1.5) + "px";
+        }
+
+        noBtn.addEventListener('mouseover', moveNo);
+        noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); });
+
+        // আতশবাজি এবং কনফেটি ফাংশন
+        function fireCelebration() {
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 200 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                // আতশবাজি ইফেক্ট
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+        }
+
+        yesBtn.addEventListener('click', () => {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            
+            // কনফেটি এবং আতশবাজি শুরু
+            fireCelebration();
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+
+            // হার্ট রেইন
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.className = 'emoji-rain';
+                e.innerText = "❤️";
+                e.style.left = Math.random() * 100 + "vw";
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 3000);
+            }, 150);
+        });
+    </script>
+</body>
+</html>
